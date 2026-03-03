@@ -1,0 +1,101 @@
+name: mstari
+description: Mstari — The Blueprint for Your Future. Kenya's CBC/CBE educational platform.
+version: 1.0.0+1
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.5
+
+  # Navigation
+  go_router: ^14.3.0
+
+  # Network
+  dio: ^5.7.0
+  retrofit: ^4.3.0
+
+  # Local Storage (offline-first)
+  hive_flutter: ^1.1.0
+  hive: ^2.2.3
+  shared_preferences: ^2.3.3
+
+  # Auth
+  flutter_secure_storage: ^9.2.2
+
+  # Fonts & Icons
+  google_fonts: ^6.2.1
+  hugeicons: ^0.0.7
+
+  # UI Components
+  flutter_svg: ^2.0.10+1
+  cached_network_image: ^3.4.1
+  shimmer: ^3.0.0
+  lottie: ^3.1.2     # For early years animations
+
+  # Charts (analytics)
+  fl_chart: ^0.69.0
+
+  # Video (early years content)
+  video_player: ^2.9.1
+  chewie: ^1.8.3
+
+  # File handling
+  file_picker: ^8.1.2
+  open_filex: ^4.4.0
+
+  # Notifications
+  firebase_messaging: ^15.1.3
+  flutter_local_notifications: ^17.2.3
+
+  # Payments (M-Pesa flow - opens browser/app)
+  url_launcher: ^6.3.1
+
+  # Forms
+  reactive_forms: ^17.0.0
+
+  # Utilities
+  intl: ^0.19.0
+  connectivity_plus: ^6.1.0   # Offline detection
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  hive_generator: ^2.0.1
+  build_runner: ^2.4.13
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/animations/   # Lottie JSON files
+    - assets/audio/        # PP1-PP2 audio cues
+
+  fonts:
+    - family: PlayfairDisplay
+      fonts:
+        - asset: assets/fonts/PlayfairDisplay-Regular.ttf
+        - asset: assets/fonts/PlayfairDisplay-Bold.ttf
+          weight: 700
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-Regular.ttf
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito-Regular.ttf
+        - asset: assets/fonts/Nunito-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Nunito-ExtraBold.ttf
+          weight: 800

@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    --brand-navy: #1E3A8A;
+    --brand-navy-dark: #1A2B5F;
+    --brand-gold: #D4A017;
+    --brand-gold-light: #F5E6C8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+}
+
+@layer components {
+  /* Level-specific body classes applied via JS */
+  .theme-early {
+    --level-primary: #FF8FAB;
+    --level-accent: #FFD700;
+    --level-bg: #FFF8F9;
+  }
+  .theme-primary-level {
+    --level-primary: #2563EB;
+    --level-accent: #22C55E;
+    --level-bg: #EFF6FF;
+  }
+  .theme-junior {
+    --level-primary: #0891B2;
+    --level-accent: #F59E0B;
+    --level-bg: #ECFEFF;
+  }
+  .theme-senior {
+    --level-primary: #1E3A8A;
+    --level-accent: #D4A017;
+    --level-bg: #F0F4FF;
+  }
+  .theme-university {
+    --level-primary: #1E293B;
+    --level-accent: #64748B;
+    --level-bg: #F8FAFC;
+  }
+
+  /* Shimmer loading skeleton */
+  .skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+  }
+
+  /* Gold gradient text */
+  .gold-gradient {
+    background: linear-gradient(135deg, #D4A017 0%, #F5C842 50%, #D4A017 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Navy gradient text */
+  .navy-gradient {
+    background: linear-gradient(135deg, #1A2B5F 0%, #2D4ED8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Card hover effect */
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+
+  /* Pathway badge */
+  .badge-stem    { @apply bg-blue-100 text-blue-800 border border-blue-200; }
+  .badge-social  { @apply bg-amber-100 text-amber-800 border border-amber-200; }
+  .badge-arts    { @apply bg-purple-100 text-purple-800 border border-purple-200; }
+
+  /* Performance colour coding */
+  .grade-a  { @apply text-green-700 bg-green-50; }
+  .grade-b  { @apply text-blue-700 bg-blue-50; }
+  .grade-c  { @apply text-amber-700 bg-amber-50; }
+  .grade-d  { @apply text-orange-700 bg-orange-50; }
+  .grade-e  { @apply text-red-700 bg-red-50; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+
+  /* Noise texture overlay for depth */
+  .noise::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    border-radius: inherit;
+  }
+}
